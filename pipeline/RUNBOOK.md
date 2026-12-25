@@ -15,10 +15,24 @@ python3 scripts/validate.py
 ```
 If validate fails, stop and report; do not generate anything.
 
+Then check that this run can save its progress:
+```
+git push --dry-run origin HEAD
+```
+If this fails for any reason, STOP: generate nothing, publish nothing, and report that the repository
+must be attached to the scheduled task. A run that cannot save makes the next run repeat the topic
+(this posted mkt-02 seven times between 2026-10-15 and 2026-12-23).
+
 ## 1. Pick the topic and build the brief
 
+Read what is already on the account (read action, tool `instagram_for_business_make_api_get_request`):
 ```
-python3 scripts/next_topic.py > /tmp/brief.json && cat /tmp/brief.json
+GET https://graph.facebook.com/v21.0/17841409674763599/media?fields=caption&limit=100
+```
+Write every caption, complete, as a JSON list of strings to `/tmp/live.json`. If the read fails, stop
+and report; never pick a topic without it.
+```
+python3 scripts/next_topic.py --live-captions /tmp/live.json > /tmp/brief.json && cat /tmp/brief.json
 python3 scripts/record_post.py start --id <topic_id>
 ```
 The brief carries: the six narration blocks (authored, verbatim, do not rewrite), the full
@@ -57,6 +71,8 @@ caption, and the locked channel DNA from `brand/channel-dna.json`.
    DNA file still has them empty, copy those values into `brand/channel-dna.json`.
 
 ## 3. Publish to Instagram (Zapier raw requests to the Instagram Graph API)
+
+First commit and push the `ready` state. If that push fails, do NOT publish; stop and report.
 
 Do NOT use Zapier's packaged `publish_video` action: it times out while Instagram transcodes a 60-second
 2K file ("Video is still processing") and leaves nothing published. Use the three-step Graph API flow

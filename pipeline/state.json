@@ -1,6 +1,6 @@
 {
   "channel": "lionroar360",
-  "updated_at": "2026-10-04T21:43:58+00:00",
+  "updated_at": "2026-12-25T14:00:00+00:00",
   "in_progress": [],
   "posted": [
     {
@@ -19,6 +19,14 @@
       "post_id": "17930194182166193",
       "permalink": "https://www.instagram.com/reel/DeFoGC3iGJB/",
       "published_at": "2026-10-04T21:43:40Z"
+    },
+    {
+      "topic_id": "mkt-02",
+      "pillar": "why-marketing",
+      "posted_at": "2026-10-15T15:19:57+00:00",
+      "video_url": null,
+      "post_id": "18136607599641476",
+      "permalink": "https://www.instagram.com/reel/DehQ25OEz0M/"
     }
   ],
   "failures": []
